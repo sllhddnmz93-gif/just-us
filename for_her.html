@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#0d0d0d"/>
+<title>just us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0d0d0d;
+  --surface:#161616;
+  --surface2:#1e1e1e;
+  --surface3:#272727;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --text:#f0ece8;
+  --text2:#a09590;
+  --text3:#5a5350;
+  --rose:#e8647a;
+  --rose-dim:rgba(232,100,122,0.12);
+  --rose-dim2:rgba(232,100,122,0.2);
+  --radius:16px;
+  --radius-sm:10px;
+  --radius-xs:7px;
+  --nav-h:64px;
+}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100dvh;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:0;height:0;}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:calc(var(--nav-h) + env(safe-area-inset-bottom));
+  background:rgba(13,13,13,0.85);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-top:1px solid var(--border);
+  display:flex;align-items:flex-start;
+  padding-top:8px;
+  z-index:100;
+}
+.nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;cursor:pointer;
+  color:var(--text3);font-size:10px;font-family:'Inter',sans-serif;font-weight:500;
+  letter-spacing:0.03em;padding:4px 0;
+  touch-action:manipulation;transition:color 0.2s;
+}
+.nav-btn i{font-size:20px;transition:color 0.2s;}
+.nav-btn.active{color:var(--rose);}
+
+/* ── PAGES ── */
+.page{display:none;padding:0 16px;}
+.page.active{display:block;}
+.pt{padding-top:max(env(safe-area-inset-top),52px);}
+
+/* ── TYPE ── */
+.serif{font-family:'Playfair Display',serif;}
+.display{font-size:clamp(28px,7vw,36px);font-weight:400;line-height:1.15;letter-spacing:-0.02em;}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);}
+
+/* ── CARDS ── */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+}
+.card-rose{
+  background:var(--rose-dim);
+  border:1px solid var(--rose-dim2);
+  border-radius:var(--radius);
+  padding:20px;
+}
+
+/* ── SECTION ── */
+.sec{margin-bottom:20px;}
+.sec-label{
+  font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:10px;padding-left:2px;
+}
+
+/* ── INPUTS ── */
+input,textarea{
+  width:100%;font-family:'Inter',sans-serif;font-size:16px;font-weight:400;
+  color:var(--text);background:var(--surface2);
+  border:1px solid var(--border2);border-radius:var(--radius-sm);
+  padding:13px 15px;outline:none;-webkit-appearance:none;
+  transition:border-color 0.2s;
+}
+input:focus,textarea:focus{border-color:var(--rose);}
+textarea{resize:none;line-height:1.6;}
+::placeholder{color:var(--text3);}
+input[type=date]{color-scheme:dark;}
+
+/* ── BUTTONS ── */
+.btn{
+  width:100%;padding:14px 20px;
+  background:var(--rose);color:#fff;
+  border:none;border-radius:var(--radius-sm);
+  font-family:'Inter',sans-serif;font-size:15px;font-weight:500;
+  cursor:pointer;touch-action:manipulation;-webkit-appearance:none;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:opacity 0.15s;
+}
+.btn:active{opacity:0.75;}
+.btn-outline{
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border2);
+}
+.btn-outline:active{background:var(--surface2);}
+.row{display:flex;gap:10px;}
+.row .btn{flex:1;}
+
+/* ── HOME ── */
+.home-top{
+  padding-top:max(env(safe-area-inset-top),52px);
+  padding-bottom:8px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:28px;
+}
+.home-greeting .eyebrow{margin-bottom:6px;}
+.home-greeting .display{color:var(--text);}
+.home-greeting .display em{font-style:italic;color:var(--rose);}
+.home-date{font-size:13px;color:var(--text3);margin-top:5px;}
+
+.msg-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:24px 22px;
+  cursor:pointer;touch-action:manipulation;user-select:none;
+  transition:border-color 0.2s;
+}
+.msg-card:active{border-color:var(--rose);}
+.msg-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(17px,4.5vw,19px);color:var(--text);
+  line-height:1.75;transition:opacity 0.2s;
+}
+.msg-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:14px;
+}
+.msg-from{font-size:12px;color:var(--text3);font-style:italic;}
+.msg-tap{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:4px;}
+
+/* ── MOOD ── */
+.mood-row{display:flex;gap:8px;}
+.mood-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:14px 4px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  font-size:22px;cursor:pointer;touch-action:manipulation;
+  transition:background 0.15s,border-color 0.15s;
+}
+.mood-btn span{font-size:10px;font-weight:500;color:var(--text3);}
+.mood-btn.sel{background:var(--rose-dim);border-color:var(--rose-dim2);}
+.mood-reply{font-size:13px;color:var(--text2);margin-top:12px;text-align:center;min-height:18px;line-height:1.5;}
+
+/* ── COUNTDOWN ── */
+.cd-wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.cd-num{
+  font-family:'Playfair Display',serif;
+  font-size:56px;font-weight:400;color:var(--rose);line-height:1;
+}
+.cd-right{flex:1;}
+.cd-label{font-size:13px;color:var(--text2);margin-bottom:3px;}
+.cd-sub{font-size:15px;font-weight:500;color:var(--text);}
+.cd-set{
+  font-size:12px;color:var(--text3);background:none;border:none;
+  cursor:pointer;touch-action:manipulation;font-family:'Inter',sans-serif;
+  display:flex;align-items:center;gap:4px;margin-top:8px;padding:0;
+  transition:color 0.15s;
+}
+.cd-set:active{color:var(--rose);}
+
+/* ── TASKS ── */
+.task-item{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 0;border-bottom:1px solid var(--border);
+}
+.task-item:last-child{border-bottom:none;}
+.task-chk{
+  width:22px;height:22px;border-radius:50%;
+  border:1.5px solid var(--border2);background:none;
+  cursor:pointer;flex-shrink:0;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.15s,border-color 0.15s;
+}
+.task-chk.done{background:var(--rose);border-color:var(--rose);}
+.task-chk.done::after{content:'';width:5px;height:9px;border:2px solid #fff;border-left:none;border-top:none;transform:rotate(45deg) translateY(-1px);display:block;}
+.task-txt{flex:1;font-size:14px;color:var(--text);transition:color 0.15s;}
+.task-txt.done{text-decoration:line-through;color:var(--text3);}
+.task-del{background:none;border:none;color:var(--text3);cursor:pointer;padding:4px;touch-action:manipulation;font-size:16px;}
+.task-add-row{display:flex;gap:8px;margin-top:14px;}
+.task-add-row input{flex:1;}
+.add-btn{
+  padding:13px 16px;background:var(--rose);color:#fff;
+  border:none;border-radius:var(--radius-sm);font-size:18px;
+  cursor:pointer;touch-action:manipulation;flex-shrink:0;
+}
+.empty-state{
+  text-align:center;padding:32px 0;
+  font-size:14px;color:var(--text3);line-height:1.6;
+}
+
+/* ── REMINDER ── */
+.reminder-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:16px;color:var(--text);line-height:1.7;
+}
+
+/* ── MEMORIES ── */
+.mem-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:16px;margin-bottom:10px;
+  position:relative;
+}
+.mem-date{font-size:11px;color:var(--text3);margin-bottom:5px;letter-spacing:0.05em;}
+.mem-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px;}
+.mem-note{font-size:13px;color:var(--text2);line-height:1.55;}
+.mem-del{
+  position:absolute;top:12px;right:12px;
+  background:none;border:none;color:var(--text3);
+  cursor:pointer;touch-action:manipulation;font-size:14px;padding:4px;
+}
+
+/* ── CURSOR GAME ── */
+.cg-wrap{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:32px 20px;
+  min-height:280px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;touch-action:none;user-select:none;
+}
+.cg-q{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(18px,5vw,21px);color:var(--text);
+  line-height:1.55;margin-bottom:28px;
+}
+.cg-opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;width:100%;}
+.cg-opt{
+  padding:12px 22px;border-radius:30px;font-size:14px;font-weight:500;
+  border:1px solid var(--border2);background:var(--surface2);
+  color:var(--text);cursor:pointer;touch-action:manipulation;
+  transition:background 0.15s;
+}
+.cg-opt.correct{background:var(--rose);color:#fff;border-color:var(--rose);}
+.cg-opt.correct:active{opacity:0.85;}
+.cg-win{
+  display:none;font-family:'Playfair Display',serif;font-style:italic;
+  font-size:19px;color:var(--text);line-height:1.65;
+}
+.cg-win.show{display:block;}
+.cg-again{
+  margin-top:20px;padding:10px 22px;
+  background:none;border:1px solid var(--border2);border-radius:30px;
+  color:var(--text2);font-size:13px;font-family:'Inter',sans-serif;
+  cursor:pointer;touch-action:manipulation;
+}
+
+/* ── WORD GAME ── */
+.wg-hint{font-size:13px;color:var(--text2);text-align:center;margin-bottom:6px;line-height:1.5;}
+.wg-disp{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0;min-height:52px;align-items:flex-end;}
+.wg-letter{
+  width:34px;height:42px;
+  border-bottom:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:600;color:var(--rose);
+  text-transform:uppercase;transition:border-color 0.2s;
+}
+.wg-lives{display:flex;gap:5px;justify-content:center;margin-bottom:14px;}
+.wg-life{font-size:16px;}
+.alpha{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px;}
+.alpha-btn{
+  padding:10px 0;background:var(--surface2);
+  border:1px solid var(--border);border-radius:var(--radius-xs);
+  font-size:13px;font-weight:500;color:var(--text);
+  cursor:pointer;touch-action:manipulation;text-align:center;text-transform:uppercase;
+  transition:background 0.1s;
+}
+.alpha-btn:disabled{opacity:0.25;}
+.alpha-btn.miss{background:transparent;border-color:transparent;color:var(--text3);}
+.wg-status{text-align:center;font-size:14px;color:var(--rose);min-height:22px;font-style:italic;}
+
+/* ── EDIT OVERLAY ── */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  z-index:200;align-items:flex-end;justify-content:center;
+  padding:0 0 env(safe-area-inset-bottom);
+}
+.overlay.show{display:flex;}
+.modal{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:var(--radius) var(--radius) 0 0;
+  padding:28px 20px 24px;
+  width:100%;max-width:480px;
+  max-height:85vh;overflow-y:auto;
+}
+.modal-handle{
+  width:36px;height:4px;background:var(--border2);
+  border-radius:2px;margin:0 auto 20px;
+}
+.modal h2{
+  font-family:'Playfair Display',serif;font-size:22px;font-weight:400;
+  color:var(--text);margin-bottom:20px;
+}
+.field{margin-bottom:14px;}
+.field label{font-size:11px;font-weight:500;color:var(--text3);display:block;margin-bottom:7px;letter-spacing:0.08em;text-transform:uppercase;}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+  left:50%;transform:translateX(-50%);
+  background:var(--surface3);color:var(--text);
+  border:1px solid var(--border2);
+  border-radius:30px;padding:10px 20px;
+  font-size:13px;font-weight:500;z-index:300;
+  opacity:0;transition:opacity 0.25s;white-space:nowrap;pointer-events:none;
+}
+.toast.show{opacity:1;}
+
+/* ── PILLS ── */
+.pills{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{
+  background:var(--surface2);color:var(--text2);
+  border:1px solid var(--border);border-radius:20px;
+  padding:7px 14px;font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div style="padding:0 0 8px;">
+    <div class="home-top">
+      <div class="home-greeting">
+        <div class="eyebrow">just for you</div>
+        <div class="display serif"><em id="greeting">good morning</em>, fana</div>
+        <div class="home-date" id="today-date"></div>
+      </div>
+      <div id="hb" style="font-size:24px;color:var(--rose);animation:hb 1.4s ease-in-out infinite;display:inline-block;">♡</div>
+    </div>
+
+    <div class="sec">
+      <div class="msg-card" onclick="nextMsg()">
+        <div class="msg-text" id="msg-text"></div>
+        <div class="msg-meta">
+          <span class="msg-from">— didin 🌸</span>
+          <span class="msg-tap"><i class="ti ti-refresh" style="font-size:12px;"></i> tap</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-label">how are you feeling?</div>
+      <div class="card" style="padding:16px;">
+        <div class="mood-row">
+          <div class="mood-btn" onclick="setMood(this,'😊','happy looks good on you ☀️')">😊<span>happy</span></div>
+          <div class="mood-btn" onclick="setMood(this,'😌','good. stay in that ✨')">😌<span>okay</span></div>
+          <div class="mood-btn" onclick="setMood(this,'😔','hey — i got you 🤍')">😔<span>meh</span></div>
+          <div class="mood-btn" onclick="setMood(this,'😩','breathe. you got this 💪')">😩<span>tired</span></div>
+          <div class="mood-btn" onclick="setMood(this,'🥰','okay that one 💕')">🥰<span>loved</span></div>
+        </div>
+        <div class="mood-reply" id="mood-reply"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-label">next date</div>
+      <div class="card">
+        <div class="cd-wrap">
+          <div class="cd-num" id="cd-num">?</div>
+          <div class="cd-right">
+            <div class="cd-label" id="cd-label">days to go</div>
+            <div class="cd-sub" id="cd-sub">nothing set yet</div>
+            <button class="cd-set" onclick="openEdit('countdown')">
+              <i class="ti ti-calendar" style="font-size:13px;"></i> set the date
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-label">things about you</div>
+      <div class="card" style="padding:16px;">
+        <div class="pills" id="pills"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY -->
+<div class="page" id="page-day">
+  <div class="pt">
+    <div class="sec">
+      <div class="sec-label">things to do</div>
+      <div class="card">
+        <div id="task-list"></div>
+        <div class="task-add-row">
+          <input type="text" id="task-inp" placeholder="add something..." onkeydown="if(event.key==='Enter')addTask()"/>
+          <button class="add-btn" onclick="addTask()"><i class="ti ti-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-label">reminder from didin</div>
+      <div class="card-rose" style="margin-bottom:10px;">
+        <div class="reminder-text" id="reminder-text">no reminder yet 🌸</div>
+      </div>
+      <button class="btn btn-outline" style="font-size:13px;" onclick="openEdit('reminder')">
+        <i class="ti ti-edit" style="font-size:14px;"></i> update reminder
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- US -->
+<div class="page" id="page-us">
+  <div class="pt">
+    <div class="sec">
+      <div class="sec-label">our memory jar</div>
+      <div id="mem-list"></div>
+      <button class="btn" onclick="openEdit('memory')">
+        <i class="ti ti-plus" style="font-size:15px;"></i> add a memory
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PLAY -->
+<div class="page" id="page-play">
+  <div class="pt">
+    <div class="sec">
+      <div class="sec-label">a little game</div>
+      <!-- INTRO -->
+      <div id="gm-intro" class="card" style="text-align:center;padding:32px 20px;">
+        <div style="font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;">just for fana 🌸</div>
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,6vw,24px);color:var(--text);line-height:1.3;margin-bottom:10px;">a little game<br>with no wrong answers</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:28px;">well — almost none.<br>some answers just don't want to be picked.</div>
+        <button class="btn" onclick="gmStart()">i'm ready</button>
+      </div>
+      <!-- GAME -->
+      <div id="gm-game" style="display:none;">
+        <div style="margin-bottom:20px;">
+          <div style="height:3px;background:var(--s2);border-radius:2px;overflow:hidden;">
+            <div id="gm-prog" style="height:100%;background:var(--rose);border-radius:2px;transition:width 0.4s ease;width:0%;"></div>
+          </div>
+          <div id="gm-plabel" style="font-size:11px;color:var(--text3);margin-top:8px;letter-spacing:0.05em;">question 1 of 10</div>
+        </div>
+        <div id="gm-q" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,5vw,21px);color:var(--text);line-height:1.6;margin-bottom:28px;min-height:70px;"></div>
+        <div id="gm-arena" style="position:relative;min-height:240px;width:100%;"></div>
+        <div id="gm-reply" style="display:none;text-align:center;animation:fadeUp 0.4s ease forwards;">
+          <div id="gm-remoji" style="font-size:34px;margin-bottom:12px;"></div>
+          <div id="gm-rtext" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,4.5vw,18px);color:var(--text);line-height:1.75;margin-bottom:24px;"></div>
+          <button id="gm-next" class="btn btn-outline" style="width:auto;padding:12px 28px;" onclick="gmNext()">next →</button>
+        </div>
+      </div>
+      <!-- FINAL -->
+      <div id="gm-final" style="display:none;" class="card">
+        <div style="text-align:center;padding:8px 0 20px;">
+          <div style="font-size:44px;margin-bottom:16px;animation:pop 0.5s ease;">🌸</div>
+          <div style="font-family:'Playfair Display',serif;font-size:clamp(22px,6vw,26px);color:var(--text);line-height:1.3;margin-bottom:18px;">you made it, <em style="font-style:italic;color:var(--rose);">fana</em></div>
+          <div id="gm-fmsg" style="font-size:14px;color:var(--text2);line-height:1.85;text-align:left;white-space:pre-line;margin-bottom:14px;"></div>
+          <div style="font-size:13px;color:var(--text3);font-style:italic;margin-bottom:28px;">— didin 🌸</div>
+          <button class="btn" onclick="gmStart()">play again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="goTo('home',this)"><i class="ti ti-home"></i>home</button>
+  <button class="nav-btn" onclick="goTo('day',this)"><i class="ti ti-check"></i>day</button>
+  <button class="nav-btn" onclick="goTo('us',this)"><i class="ti ti-heart"></i>us</button>
+  <button class="nav-btn" onclick="goTo('play',this)"><i class="ti ti-puzzle"></i>play</button>
+  <button class="nav-btn" onclick="openEdit('login')"><i class="ti ti-pencil"></i>edit</button>
+</nav>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<style>
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes sparkfly{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(0.5)}}
+</style>
+
+<script>
+// ── STORAGE ──────────────────────────────────────────────
+const PASS='didin';
+let authed=false;
+let mi=0;
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+
+let tasks=ld('ju2_tasks',[]);
+let mems=ld('ju2_mems',[]);
+let customMsg=ld('ju2_msg','');
+let reminder=ld('ju2_rem','');
+let cdDate=ld('ju2_cd','');
+let cdLbl=ld('ju2_cdl','our next date');
+
+// ── DEFAULT MSGS ─────────────────────────────────────────
+const dMsgs=[
+  "you're doing more than you think, fana. even the quiet days count.",
+  "i don't need a label to know you matter to me. that part is easy.",
+  "whatever today brings — you've survived every hard day before this one.",
+  "the right job is going to be very lucky to have you. just wait.",
+  "i like that you exist. that's all. just genuinely glad you do.",
+  "you don't have to have it all figured out. just keep going.",
+  "there's something really steady about you — i see it even when you don't.",
+  "no pressure. no rush. i'm just happy to be in your corner.",
+  "the best things take time. you know this. trust it.",
+  "hey fana — you're going to be okay. pinky promise from didin 🌸"
+];
+
+// ── PILLS ─────────────────────────────────────────────────
+const pillData=["more capable than you feel","braver than she admits","deserves good things","works hard and shows up","genuinely kind","not as lost as she thinks","easy to be around","already enough"];
+
+// ── NAV ──────────────────────────────────────────────────
+function goTo(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='us')renderMems();
+  if(id==='day')renderTasks();
+}
+
+// ── HOME ─────────────────────────────────────────────────
+function initHome(){
+  const now=new Date();const h=now.getHours();
+  document.getElementById('greeting').textContent=h<12?'good morning':h<17?'good afternoon':'good evening';
+  document.getElementById('today-date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  mi=Math.floor(Math.random()*getMsgs().length);
+  document.getElementById('msg-text').textContent=getMsgs()[mi];
+  updateCD();
+  const pills=document.getElementById('pills');
+  pillData.forEach(p=>{
+    const s=document.createElement('span');s.className='pill';s.textContent=p;pills.appendChild(s);
+  });
+  const mood=ld('ju2_mood',null);
+  if(mood&&mood.date===new Date().toDateString()){
+    document.getElementById('mood-reply').textContent=mood.reply;
+    document.querySelectorAll('.mood-btn').forEach(b=>{if(b.textContent.startsWith(mood.e))b.classList.add('sel');});
+  }
+  document.getElementById('reminder-text').textContent=reminder||'no reminder yet 🌸';
+}
+
+function getMsgs(){return customMsg?[customMsg,...dMsgs]:dMsgs;}
+
+function nextMsg(){
+  const el=document.getElementById('msg-text');
+  el.style.opacity='0';
+  setTimeout(()=>{mi=(mi+1)%getMsgs().length;el.textContent=getMsgs()[mi];el.style.transition='opacity 0.2s';el.style.opacity='1';},130);
+}
+
+function setMood(btn,e,reply){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('mood-reply').textContent=reply;
+  sv('ju2_mood',{e,reply,date:new Date().toDateString()});
+}
+
+function updateCD(){
+  const n=document.getElementById('cd-num'),l=document.getElementById('cd-label'),s=document.getElementById('cd-sub');
+  if(!cdDate){n.textContent='?';l.textContent='days away';s.textContent='nothing set yet';return;}
+  const diff=Math.ceil((new Date(cdDate)-new Date())/86400000);
+  if(diff<0){n.textContent='🥰';l.textContent='already happened';s.textContent=cdLbl;}
+  else if(diff===0){n.textContent='🎉';l.textContent="it's today!";s.textContent=cdLbl;}
+  else{n.textContent=diff;l.textContent='days away';s.textContent=cdLbl;}
+}
+
+// ── TASKS ────────────────────────────────────────────────
+function renderTasks(){
+  const el=document.getElementById('task-list');
+  if(!tasks.length){el.innerHTML='<div class="empty-state">nothing here yet<br>add something for today</div>';return;}
+  el.innerHTML=tasks.map((t,i)=>`
+    <div class="task-item">
+      <div class="task-chk ${t.done?'done':''}" onclick="toggleTask(${i})"></div>
+      <div class="task-txt ${t.done?'done':''}">${t.text}</div>
+      <button class="task-del" onclick="delTask(${i})"><i class="ti ti-x" style="font-size:13px;"></i></button>
+    </div>`).join('');
+}
+function addTask(){
+  const inp=document.getElementById('task-inp');const v=inp.value.trim();
+  if(!v)return;tasks.push({text:v,done:false});sv('ju2_tasks',tasks);inp.value='';renderTasks();
+}
+function toggleTask(i){tasks[i].done=!tasks[i].done;sv('ju2_tasks',tasks);renderTasks();}
+function delTask(i){tasks.splice(i,1);sv('ju2_tasks',tasks);renderTasks();}
+
+// ── MEMORIES ─────────────────────────────────────────────
+function renderMems(){
+  const el=document.getElementById('mem-list');
+  if(!mems.length){el.innerHTML='<div class="empty-state" style="padding-bottom:20px;">no memories yet<br>add your first one 🌸</div>';return;}
+  el.innerHTML=[...mems].reverse().map((m,ri)=>{
+    const i=mems.length-1-ri;
+    return`<div class="mem-card">
+      <div class="mem-date">${m.date}</div>
+      <div class="mem-title">${m.title}</div>
+      ${m.note?`<div class="mem-note">${m.note}</div>`:''}
+      <button class="mem-del" onclick="delMem(${i})"><i class="ti ti-x"></i></button>
+    </div>`;
+  }).join('');
+}
+function delMem(i){mems.splice(i,1);sv('ju2_mems',mems);renderMems();}
+
+// ── GAME ─────────────────────────────────────────────────
+const gmQs=[
+  {q:"on a scale of 1 to 10, how are you doing today?",correct:"honestly? a 10 🌸",wrong:["like a 3 maybe","somewhere between tired and okay","don't ask 😅"],reply:{e:"✨",t:"because you're still here, still trying — that's already a 10 in my book."}},
+  {q:"do you know you're loved?",correct:"yes, i do 🤍",wrong:["sometimes i forget","i'm not sure","it's complicated"],reply:{e:"💕",t:"good. hold onto that. it's not going anywhere — and neither am i."}},
+  {q:"what does fana deserve?",correct:"everything good 🌟",wrong:["she's still figuring that out","not sure yet","whatever she can get"],reply:{e:"🌟",t:"exactly. everything good. not someday — now. you were never asking for too much."}},
+  {q:"pick one: you are...",correct:"beautiful, inside and out 🌸",wrong:["pretty enough i guess","working on it","my mirror lies to me"],reply:{e:"🪞",t:"your mirror doesn't lie. you just haven't been looking at it the way i do. trust me on this one."}},
+  {q:"the job search is hard. but fana is...",correct:"going to land something great 💼",wrong:["so tired of applying","feeling behind everyone","questioning everything"],reply:{e:"💼",t:"she is. the right place is going to be so lucky. keep going — you're closer than it feels."}},
+  {q:"when things feel uncertain, fana should...",correct:"trust herself more 🌿",wrong:["panic a little","spiral for a bit","overthink everything"],reply:{e:"🌿",t:"she's been right more times than she gives herself credit for. that quiet gut feeling? listen to it."}},
+  {q:"does fana matter?",correct:"more than she knows 💗",wrong:["to some people maybe","when she's useful","she hopes so"],reply:{e:"💗",t:"not conditionally. not when she's useful. just — always. she matters just by existing."}},
+  {q:"what's something fana does without realising?",correct:"makes the room warmer 🌤️",wrong:["takes up too much space","talks too much","overthinks out loud"],reply:{e:"🌤️",t:"she walks in and something shifts. she probably doesn't notice. i always do."}},
+  {q:"how does didin see fana?",correct:"as someone worth showing up for 🤍",wrong:["as a friend... mostly","it's still confusing","he hasn't decided yet"],reply:{e:"🤍",t:"clearly. completely. with no rush and no conditions. she doesn't have to earn it — she already has it."}},
+  {q:"last one. fana, are you enough?",correct:"yes. i am enough 🌸",wrong:["i'm trying to be","not yet but soon","i don't know"],reply:{e:"🌸",t:"yes. right now. exactly as you are — uncertain, tired, figuring it out, beautiful, real. enough."}},
+];
+const gmFinal=`i made this game because i wanted you to feel something true for a few minutes. every question had one real answer — and it was always the one that says you're loved, you're enough, you're beautiful. not because i programmed it that way. because it's just true.\n\nyou're going through a lot right now. the job search, the uncertainty, the things between us that don't have a name yet. but none of that changes what you are. and what you are is someone who deserves to be told — clearly, often, without conditions — that she is seen. that she matters. that she is, genuinely, beautiful.\n\ni'm not rushing anything. i'm just here. in your corner. always.`;
+
+let gmCur=0,gmAnswered=false;
+
+function gmStart(){
+  gmCur=0;gmAnswered=false;
+  document.getElementById('gm-intro').style.display='none';
+  document.getElementById('gm-final').style.display='none';
+  document.getElementById('gm-game').style.display='block';
+  gmLoad();
+}
+
+function gmLoad(){
+  gmAnswered=false;
+  const q=gmQs[gmCur];
+  document.getElementById('gm-prog').style.width=(gmCur/gmQs.length*100)+'%';
+  document.getElementById('gm-plabel').textContent=`question ${gmCur+1} of ${gmQs.length}`;
+  document.getElementById('gm-q').textContent=q.q;
+  document.getElementById('gm-reply').style.display='none';
+  const arena=document.getElementById('gm-arena');
+  arena.style.display='block';arena.innerHTML='';
+
+  const all=[{text:q.correct,correct:true},...q.wrong.map(w=>({text:w,correct:false}))].sort(()=>Math.random()-0.5);
+  const pos=[
+    {top:'8%',left:'2%',rot:-4},{top:'6%',right:'2%',rot:3},
+    {top:'46%',left:'8%',rot:2},{top:'50%',right:'4%',rot:-3},
+  ];
+  all.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=opt.text;
+    btn.style.cssText=`position:absolute;padding:11px 16px;border-radius:24px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;border:1px solid ${opt.correct?'var(--rose)':'var(--border2)'};background:${opt.correct?'var(--rose-d)':'var(--s2)'};color:${opt.correct?'var(--rose)':'var(--text)'};cursor:pointer;touch-action:manipulation;user-select:none;white-space:nowrap;`;
+    const p=pos[i%pos.length];
+    if(p.left)btn.style.left=p.left;
+    if(p.right)btn.style.right=p.right;
+    btn.style.top=p.top;
+    btn.style.transform=`rotate(${p.rot}deg)`;
+    if(opt.correct){
+      btn.onclick=()=>gmCorrect(btn,q.reply);
+    } else {
+      gmEscape(btn,arena);
+    }
+    arena.appendChild(btn);
+  });
+}
+
+function gmEscape(btn,arena){
+  const go=(mx,my)=>{
+    if(gmAnswered)return;
+    const r=btn.getBoundingClientRect(),wr=arena.getBoundingClientRect();
+    const cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const dx=cx-mx,dy=cy-my,dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<100){
+      const a=Math.atan2(dy,dx),push=110;
+      let nx=cx+Math.cos(a)*push,ny=cy+Math.sin(a)*push;
+      nx=Math.max(wr.left+r.width/2+4,Math.min(wr.right-r.width/2-4,nx));
+      ny=Math.max(wr.top+r.height/2+4,Math.min(wr.bottom-r.height/2-4,ny));
+      btn.style.position='absolute';
+      btn.style.left=(nx-wr.left-r.width/2)+'px';
+      btn.style.top=(ny-wr.top-r.height/2)+'px';
+      btn.style.right='auto';
+      btn.style.transform=`rotate(${(Math.random()-0.5)*12}deg)`;
+    }
+  };
+  arena.addEventListener('mousemove',e=>{if(!gmAnswered)go(e.clientX,e.clientY);});
+  arena.addEventListener('touchmove',e=>{if(!gmAnswered&&e.touches[0])go(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+}
+
+function gmCorrect(btn,reply){
+  if(gmAnswered)return;
+  gmAnswered=true;
+  btn.style.transform='scale(1.06) rotate(0deg)';
+  gmSparks(btn);
+  setTimeout(()=>{
+    document.getElementById('gm-arena').style.display='none';
+    document.getElementById('gm-remoji').textContent=reply.e;
+    document.getElementById('gm-rtext').textContent=reply.t;
+    document.getElementById('gm-next').textContent=gmCur<gmQs.length-1?'next →':'finish 🌸';
+    document.getElementById('gm-reply').style.display='block';
+  },350);
+}
+
+function gmNext(){
+  gmCur++;
+  if(gmCur>=gmQs.length){
+    document.getElementById('gm-game').style.display='none';
+    document.getElementById('gm-final').style.display='block';
+    document.getElementById('gm-fmsg').textContent=gmFinal;
+  } else {
+    document.getElementById('gm-arena').style.display='block';
+    gmLoad();
+  }
+}
+
+function gmSparks(btn){
+  const r=btn.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  ['🌸','✨','💕','🌟','💗'].forEach((s,i)=>{
+    const el=document.createElement('div');
+    el.style.cssText=`position:fixed;left:${cx+(Math.random()-0.5)*60}px;top:${cy}px;font-size:18px;pointer-events:none;z-index:999;animation:sparkfly 1s ease forwards;animation-delay:${i*0.06}s;`;
+    el.textContent=s;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1200);
+  });
+}
+
+// ── EDIT OVERLAY ─────────────────────────────────────────
+let editCtx='';
+function openEdit(type){
+  editCtx=type;
+  const m=document.getElementById('modal');
+  if(type==='login'){
+    if(authed){openEdit('msg');return;}
+    m.innerHTML=`<div class="modal-handle"></div><h2>hey didin 🌸</h2>
+      <div class="field"><label>password</label><input type="password" id="lp" placeholder="enter password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <div class="row" style="margin-top:4px;"><button class="btn btn-outline" onclick="closeOverlay()">cancel</button><button class="btn" onclick="doLogin()">enter</button></div>`;
+  }else if(type==='msg'){
+    m.innerHTML=`<div class="modal-handle"></div><h2>your message</h2>
+      <div class="field"><label>write something for fana</label><textarea id="em" rows="4" placeholder="from the heart...">${customMsg}</textarea></div>
+      <div class="row"><button class="btn btn-outline" onclick="closeOverlay()">cancel</button><button class="btn" onclick="saveMsg()">save</button></div>`;
+  }else if(type==='reminder'){
+    if(!authed){openEdit('login');editCtx='reminder';return;}
+    m.innerHTML=`<div class="modal-handle"></div><h2>reminder</h2>
+      <div class="field"><label>what should she remember today?</label><textarea id="er" rows="3" placeholder="drink water. breathe. you're doing great.">${reminder}</textarea></div>
+      <div class="row"><button class="btn btn-outline" onclick="closeOverlay()">cancel</button><button class="btn" onclick="saveRem()">save</button></div>`;
+  }else if(type==='countdown'){
+    if(!authed){openEdit('login');editCtx='countdown';return;}
+    m.innerHTML=`<div class="modal-handle"></div><h2>set the date 📅</h2>
+      <div class="field"><label>what are we counting down to?</label><input type="text" id="ecl" value="${cdLbl}" placeholder="our next date"/></div>
+      <div class="field"><label>the date</label><input type="date" id="ecd" value="${cdDate}"/></div>
+      <div class="row"><button class="btn btn-outline" onclick="closeOverlay()">cancel</button><button class="btn" onclick="saveCD()">save</button></div>`;
+  }else if(type==='memory'){
+    m.innerHTML=`<div class="modal-handle"></div><h2>add a memory 🫙</h2>
+      <div class="field"><label>what happened?</label><input type="text" id="emt" placeholder="e.g. first time we watched a movie together"/></div>
+      <div class="field"><label>a note (optional)</label><textarea id="emn" rows="3" placeholder="how it felt, what you remember..."></textarea></div>
+      <div class="row"><button class="btn btn-outline" onclick="closeOverlay()">cancel</button><button class="btn" onclick="saveMem()">add</button></div>`;
+  }
+  document.getElementById('overlay').classList.add('show');
+  setTimeout(()=>{const f=m.querySelector('input,textarea');if(f)f.focus();},100);
+}
+function closeOverlay(e){
+  if(e&&e.target!==document.getElementById('overlay'))return;
+  document.getElementById('overlay').classList.remove('show');
+}
+function doLogin(){
+  if(document.getElementById('lp').value===PASS){
+    authed=true;closeOverlay();
+    setTimeout(()=>openEdit(editCtx==='login'?'msg':editCtx),100);
+  }else{toast('wrong password 😅');}
+}
+function saveMsg(){customMsg=document.getElementById('em').value.trim();sv('ju2_msg',customMsg);mi=0;document.getElementById('msg-text').textContent=getMsgs()[0];closeOverlay();toast('message updated 🌸');}
+function saveRem(){reminder=document.getElementById('er').value.trim();sv('ju2_rem',reminder);document.getElementById('reminder-text').textContent=reminder||'no reminder yet 🌸';closeOverlay();toast('reminder saved 🌸');}
+function saveCD(){cdDate=document.getElementById('ecd').value;cdLbl=document.getElementById('ecl').value.trim()||'our next date';sv('ju2_cd',cdDate);sv('ju2_cdl',cdLbl);updateCD();closeOverlay();toast('date set 📅');}
+function saveMem(){
+  const t=document.getElementById('emt').value.trim();
+  if(!t){toast('add a title 🌸');return;}
+  mems.push({title:t,note:document.getElementById('emn').value.trim(),date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})});
+  sv('ju2_mems',mems);renderMems();closeOverlay();toast('memory saved 🫙');
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+// ── INIT ─────────────────────────────────────────────────
+initHome();renderTasks();
+</script>
+</body>
+</html>
